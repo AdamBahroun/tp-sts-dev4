@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<link rel="stylesheet" type="text/css"
+      href="/webjars/bootstrap/4.3.1/css/bootstrap.min.css" />
+<head>
+    <meta charset="utf-8">
+    <title>Formulaire Voiture</title>
+</head>
+<body>
+<div th:replace="template"></div>
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header" th:if="${mode=='new'}">Ajout des Voitures</div>
+        <div class="card-header" th:if="${mode=='edit'}">Modification des Voitures</div>
+        <div class="card-body">
+            <form th:action="@{saveVoiture}" method="post">
+
+                <!-- ID caché pour la modification -->
+                <input type="hidden" name="idVoiture" th:value="${voiture.idVoiture}" />
+                <input type="hidden" name="page" th:value="${page}" />
+                <input type="hidden" name="size" th:value="${size}" />
+
+                <div class="form-group">
+                    <label class="control-label">Nom Voiture :</label>
+                    <input type="text" name="nomVoiture" class="form-control"
+                           th:value="${voiture.nomVoiture}" />
+                    <span th:errors="${voiture.nomVoiture}" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Prix Voiture :</label>
+                    <input type="text" name="prixVoiture" class="form-control"
+                           th:value="${voiture.prixVoiture}" />
+                    <span th:errors="${voiture.prixVoiture}" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Date Création :</label>
+                    <input type="date" name="dateCreation" class="form-control"
+                           th:value="${voiture.dateCreation}" />
+                    <span th:errors="${voiture.dateCreation}" class="text-danger"></span>
+                </div>
+
+                <!-- Select Marque si mode edit et marque non nulle -->
+                <div class="form-group">
+                    <label class="control-label">Marque :</label>
+                    <select name="marque.idMarque" class="form-control"
+                            th:if="${!#strings.isEmpty(voiture.marque)}">
+                        <option th:each="m : ${marques}"
+                                th:value="${m.idMarque}"
+                                th:text="${m.nomMarque}"
+                                th:selected="${m.idMarque == voiture.marque.idMarque}">
+                        </option>
+                    </select>
+                    <!-- mode new ou voiture sans marque -->
+                    <select name="marque.idMarque" class="form-control"
+                            th:if="${#strings.isEmpty(voiture.marque)}">
+                        <option value="">-- Choisir une Marque --</option>
+                        <option th:each="m : ${marques}"
+                                th:value="${m.idMarque}"
+                                th:text="${m.nomMarque}">
+                        </option>
+                    </select>
+                </div>
+
+                <div>
+                    <button type="submit" class="btn btn-primary">Valider</button>
+                    <a class="btn btn-secondary" th:href="@{ListeVoitures}">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

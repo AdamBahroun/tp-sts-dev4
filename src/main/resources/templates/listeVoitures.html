@@ -14,12 +14,14 @@
     <div class="card">
         <div class="card-header">Liste des Voitures</div>
         <div class="card-body">
+            <a class="btn btn-primary mb-3" th:href="@{showCreate}">Ajouter une Voiture</a>
             <table class="table table-striped">
                 <tr>
                     <th>ID</th>
                     <th>Nom Voiture</th>
                     <th>Prix</th>
                     <th>Date Création</th>
+                    <th>Marque</th>
                     <th>Action</th>
                 </tr>
                 <tr th:each="v:${voitures.content}">
@@ -27,11 +29,16 @@
                     <td th:text="${v.nomVoiture}"></td>
                     <td th:text="${v.prixVoiture}"></td>
                     <td th:text="${v.dateCreation}"></td>
+                    <td th:if="${!#strings.isEmpty(v.marque)}" th:text="${v.marque.nomMarque}"></td>
+                    <td th:if="${#strings.isEmpty(v.marque)}" th:text="'Pas de Marque'"></td>
                     <td>
+                        <a class="btn btn-success"
+                           th:href="@{modifierVoiture(id=${v.idVoiture},page=${currentPage},size=${size})}">
+                           Editer
+                        </a>
                         <a class="btn btn-danger"
                            onclick="return confirm('Etes-vous sûr ?')"
-                           th:href="@{supprimerVoiture(id=${v.idVoiture},
-                           page=${currentPage},size=${size})}">
+                           th:href="@{supprimerVoiture(id=${v.idVoiture},page=${currentPage},size=${size})}">
                            Supprimer
                         </a>
                     </td>
@@ -41,7 +48,7 @@
                 <li th:each="page,status:${pages}">
                     <a th:class="${status.index==currentPage?'btn btn-primary':'btn'}"
                        th:href="@{ListeVoitures(page=${status.index},size=${size})}"
-                       th:text="${status.index}"></a>
+                       th:text="${status.index + 1}"></a>
                 </li>
             </ul>
         </div>
